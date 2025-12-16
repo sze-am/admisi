@@ -1,1 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Hub MVP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    main {
+      padding: 1rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      background-color: #fff;
+    }
+    th, td {
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: #34495e;
+      color: #fff;
+    }
+    a {
+      color: #2980b9;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    textarea {
+      width: 100%;
+      height: 60px;
+    }
+    input, select {
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      margin-top: 0.5rem;
+      background-color: #2980b9;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #3498db;
+    }
+    .form-container {
+      background-color: #ecf0f1;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
 
+<header>
+  <h1>Social Media Hub MVP</h1>
+</header>
+
+<main>
+  <div class="form-container">
+    <h2>Add New Content</h2>
+    <input type="text" id="title" placeholder="Content Title">
+    <select id="platform">
+      <option value="Instagram">Instagram</option>
+      <option value="TikTok">TikTok</option>
+      <option value="YouTube">YouTube</option>
+    </select>
+    <select id="status">
+      <option value="Idea">Idea</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Review">Review</option>
+      <option value="Approved">Approved</option>
+      <option value="Published">Published</option>
+    </select>
+    <input type="date" id="dueDate">
+    <input type="text" id="driveLink" placeholder="Google Drive Folder URL">
+    <textarea id="notes" placeholder="Notes / Revision Instructions"></textarea>
+    <button onclick="addContent()">Add Content</button>
+  </div>
+
+  <h2>Content List</h2>
+  <table id="contentTable">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Platform</th>
+        <th>Status</th>
+        <th>Due Date</th>
+        <th>Drive Link</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Content items will appear here -->
+    </tbody>
+  </table>
+</main>
+
+<script>
+  function addContent() {
+    const title = document.getElementById('title').value;
+    const platform = document.getElementById('platform').value;
+    const status = document.getElementById('status').value;
+    const dueDate = document.getElementById('dueDate').value;
+    const driveLink = document.getElementById('driveLink').value;
+    const notes = document.getElementById('notes').value;
+
+    if(!title || !driveLink) {
+      alert('Please enter at least Title and Drive Link.');
+      return;
+    }
+
+    const table = document.getElementById('contentTable').getElementsByTagName('tbody')[0];
+    const row = table.insertRow();
+
+    row.insertCell(0).innerText = title;
+    row.insertCell(1).innerText = platform;
+    row.insertCell(2).innerText = status;
+    row.insertCell(3).innerText = dueDate;
+    row.insertCell(4).innerHTML = `<a href="${driveLink}" target="_blank">Open Drive</a>`;
+    row.insertCell(5).innerText = notes;
+
+    // Clear form
+    document.getElementById('title').value = '';
+    document.getElementById('platform').value = 'Instagram';
+    document.getElementById('status').value = 'Idea';
+    document.getElementById('dueDate').value = '';
+    document.getElementById('driveLink').value = '';
+    document.getElementById('notes').value = '';
+  }
+</script>
+
+</body>
+</html>
